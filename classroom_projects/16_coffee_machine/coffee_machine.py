@@ -73,7 +73,6 @@ def remove_ingredients(coffee):
     resources["water"] -= MENU[coffee]["ingredients"]["water"]
     resources["milk"] -= MENU[coffee]["ingredients"]["milk"]
     resources["coffee"] -= MENU[coffee]["ingredients"]["coffee"]
-    resources["money"] -= MENU[coffee]["cost"]
 
 
 def insufficient_resources(coffee_item):
@@ -81,7 +80,6 @@ def insufficient_resources(coffee_item):
     print(f"{coffee_item.capitalize()} requires the following:")
     print("\n\tRequired\tOn Hand")
     print("--------------------------------")
-    # print(f"Water\t {MENU[select]["ingredients"]["water"]}")
     for item, data in MENU[coffee_item]["ingredients"].items():
         print(f"{item.capitalize()}:\t  {data}\t\t{resources[item]}")
     print("--------------------------------")
@@ -118,6 +116,7 @@ while not end_app:
             # make sure there is enough ingredients
             low_ingredients = False
             select = options[int(choice) - 1]
+
             if resources["water"] < MENU[select]["ingredients"]["water"]:
                 low_ingredients = True
             elif resources["milk"] < MENU[select]["ingredients"]["milk"]:
