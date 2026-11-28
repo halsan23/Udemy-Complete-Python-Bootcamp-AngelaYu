@@ -118,6 +118,7 @@ while not end_app:
             # make sure there is enough ingredients
             low_ingredients = False
             select = options[int(choice) - 1]
+
             if resources["water"] < MENU[select]["ingredients"]["water"]:
                 low_ingredients = True
             elif resources["milk"] < MENU[select]["ingredients"]["milk"]:
