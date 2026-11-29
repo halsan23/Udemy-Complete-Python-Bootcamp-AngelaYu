@@ -42,7 +42,7 @@ def admin_menu():
     print(f" 1)  Water\t{resources['water']}  units")
     print(f" 2)  Milk\t{resources['milk']}  units")
     print(f" 3)  Coffee\t{resources['coffee']}  units")
-    print(f" 4)  Money\t${resources["money"]:.2f}")
+    print(f" 4)  Money\t${resources['money']:.2f}")
     print("-----------------------------")
     print(" 5)  Return to Main Menu")
     print(" 6)  Turn Coffee Machine Off")
@@ -53,7 +53,6 @@ def admin_menu():
 def add_ingredients(resource):
     """Add resources to the Coffee Machine"""
     while True:
-        # clear_screen()
         add_resource = input(
             f'\nC)ancel or How much "{resource.capitalize()}" would you like to add? '
         )
@@ -70,19 +69,18 @@ def add_ingredients(resource):
 
 def remove_ingredients(coffee):
     """Removes ingredients from the DataBase for the coffee created"""
-    resources["water"] -= MENU[coffee]["ingredients"]["water"]
-    resources["milk"] -= MENU[coffee]["ingredients"]["milk"]
-    resources["coffee"] -= MENU[coffee]["ingredients"]["coffee"]
+    for item in MENU[coffee]["ingredients"]:
+        resources[item] -= MENU[coffee]["ingredients"][item]
 
 
-def insufficient_resources(coffee_item):
-    """Display for insufficient resources to produce the user selected coffee"""
-    print(f"{coffee_item.capitalize()} requires the following:")
-    print("\n\tRequired\tOn Hand")
-    print("--------------------------------")
-    for item, data in MENU[coffee_item]["ingredients"].items():
-        print(f"{item.capitalize()}:\t  {data}\t\t{resources[item]}")
-    print("--------------------------------")
+def enough_resources(coffee_item):
+    """Checks if there are enough ingredients to make the selected cup of coffee
+    \nReturns True if there are not enough ingredients
+    \nReturns False if there are enough ingredients"""
+    for item in MENU[coffee_item]["ingredients"]:
+        if resources[item] < MENU[coffee_item]["ingredients"][item]:
+            return True
+    return False
 
 
 def error(num):
@@ -114,16 +112,8 @@ while not end_app:
         # process user input
         elif choice in ("1", "2", "3"):
             # make sure there is enough ingredients
-            low_ingredients = False
             select = options[int(choice) - 1]
-
-            if resources["water"] < MENU[select]["ingredients"]["water"]:
-                low_ingredients = True
-            elif resources["milk"] < MENU[select]["ingredients"]["milk"]:
-                low_ingredients = True
-            elif resources["coffee"] < MENU[select]["ingredients"]["coffee"]:
-                low_ingredients = True
-
+            low_ingredients = enough_resources(select)
             if low_ingredients:
                 print(f"\nWe're sorry, The machine is out of {select.capitalize()}.")
                 print("Please notify your administrator.")
@@ -132,17 +122,21 @@ while not end_app:
             # prompt to pay for coffee
             else:
                 paid = None
+                # user input to pay for coffee
                 while not paid:
                     paid = input(
                         f"\nC)ancel, or insert ${MENU[select]['cost']:.2f} for a hot cup of {select.capitalize()}: "
                     )
+                    # if user cancels
                     if paid in ("c", "cancel"):
                         main_menu()
+                    # process the payment
                     else:
-                        # check user enters correct amount - EXACT CHANGE ONLY!!
                         try:
+                            # if users pays proper amount, add the money to the machine
                             if float(paid) == MENU[select]["cost"]:
                                 resources["money"] += float(paid)
+                            # user did not pay correct amount
                             else:
                                 print(
                                     f"\nInvalid Amount: {select.capitalize()} costs ${MENU[select]['cost']:.2f}"
@@ -150,6 +144,7 @@ while not end_app:
                                 input("press any key to continue...")
                                 paid = None
                                 main_menu()
+                        # invalid input processing
                         except ValueError:
                             print("\nInvalid amount for the coffee.")
                             input("press any key to continue...")
@@ -162,6 +157,7 @@ while not end_app:
                             print(f"\nEnjoy your {select.capitalize()}.")
                             choice = None
                             input("press any key to continue...")
+                            break
 
         # Admin Menu
         else:
