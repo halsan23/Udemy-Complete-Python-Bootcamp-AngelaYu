@@ -72,7 +72,7 @@ while power_on:
                 power_on = False
 
 
-print("\nThank you for using Mrs. Coffee.")
+print("\nThank you for using Mrs. Coffee :)")
 
 
 # End the app
