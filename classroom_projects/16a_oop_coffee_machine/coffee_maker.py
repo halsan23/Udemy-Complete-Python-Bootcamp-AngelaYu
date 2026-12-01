@@ -3,7 +3,7 @@ class CoffeeMaker:
 
     def __init__(self):
         self.resources = {
-            "water": 100,
+            "water": 300,
             "milk": 200,
             "coffee": 100,
         }
