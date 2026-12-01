@@ -10,8 +10,7 @@ class MoneyMachine:
 
     def report(self):
         """Prints the current profit"""
-        money = ["Money", f"{self.CURRENCY}{self.profit:.2f}"]
-        return money
+        print(f"Money: {self.CURRENCY}{self.profit}")
 
     def process_coins(self):
         """Returns the total calculated from coins inserted."""

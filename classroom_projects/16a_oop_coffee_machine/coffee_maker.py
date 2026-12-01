@@ -10,13 +10,9 @@ class CoffeeMaker:
 
     def report(self):
         """Prints a report of all resources."""
-        # print(f"Water: {self.resources['water']}ml")
-        # print(f"Milk: {self.resources['milk']}ml")
-        # print(f"Coffee: {self.resources['coffee']}g")
-        water = ["Water", f"{self.resources['water']} ml"]
-        milk = ["Milk", f"{self.resources['milk']} ml"]
-        coffee = ["Coffee", f"{self.resources['coffee']} g"]
-        return water, milk, coffee
+        print(f"Water: {self.resources['water']}ml")
+        print(f"Milk: {self.resources['milk']}ml")
+        print(f"Coffee: {self.resources['coffee']}g")
 
     def is_resource_sufficient(self, drink):
         """Returns True when order can be made, False if ingredients are insufficient."""
