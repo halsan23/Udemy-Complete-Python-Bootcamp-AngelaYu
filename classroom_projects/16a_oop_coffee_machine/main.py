@@ -43,9 +43,9 @@ power_on = True
 
 
 while power_on:
-    # user select coffee
-    # report to generate a ingredients report
-    # off to end th app
+    # Main Menu - user selects a coffee
+    # "report" to generate a ingredients report
+    # "off" to end th app
     while not choice:
         clear_screen()
         main_menu()
