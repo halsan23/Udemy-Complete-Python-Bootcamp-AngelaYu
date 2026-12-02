@@ -1,0 +1,9 @@
+1) Display Menu
+2) User Input
+	a) off = end the app
+	b) reports = reports
+	c) Process Coffee Choices
+		- are resources sufficient
+		- process coins
+		- check transaction successful
+		- make the coffee

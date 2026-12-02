@@ -1,8 +1,12 @@
+"""Manage payments and track the coffee machine's profits."""
+
+
 class MoneyMachine:
+    """Collect coin payments and provide change."""
 
     CURRENCY = "$"
 
-    COIN_VALUES = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
+    COIN_VALUES = {"quarters": 0.25, "dimes": 0.10, "nickels": 0.05, "pennies": 0.01}
 
     def __init__(self):
         self.profit = 0
@@ -10,19 +14,26 @@ class MoneyMachine:
 
     def report(self):
         """Prints the current profit"""
-        print(f"Money: {self.CURRENCY}{self.profit}")
+        money = ["Money", f"{self.CURRENCY}{self.profit:.2f}"]
+        return money
 
     def process_coins(self):
         """Returns the total calculated from coins inserted."""
-        print("Please insert coins.")
-        # for coin in self.COIN_VALUES:
-        #     self.money_received += (
-        #         int(input(f"How many {coin}?: ")) * self.COIN_VALUES[coin]
-        #     )
-        # return self.money_received
+        self.money_received = 0
+        total = 0
         for coin, value in self.COIN_VALUES.items():
-            self.money_received += int(input(f"How many {coin}?: ")) * value
-        return self.money_received
+            while True:
+                try:
+                    count = int(input(f"How many {coin}?: "))
+                    if count < 0:
+                        print("Please enter a non-negative number.")
+                        continue
+                    break
+                except ValueError:
+                    print("Invalid input. Please enter a whole number.")
+            total += count * value
+        self.money_received = total
+        return total
 
     def make_payment(self, cost):
         """Returns True when payment is accepted, or False if insufficient."""
