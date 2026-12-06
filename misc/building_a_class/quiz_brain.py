@@ -19,11 +19,18 @@ class QuizBrain:
         \nIncrements the question number"""
         current_question = self.question_list[self.question_number]
         self.question_number += 1
-        choice = input(
+        user_choice = input(
             f"Q.{self.question_number}) {current_question.question} (True/False): "
-        ).lower()
+        )
+        self.check_answer(user_choice, current_question.answer)
 
-        if choice == current_question.answer.lower():
+    def check_answer(self, choice, answer):
+        """Checks if user answer is correct."""
+        if choice.lower() == answer.lower():
             self.total_correct += 1
+            print("\nCorrect Answer...")
+        else:
+            print("\nIncorrect Answer...")
+        print(f"Your correct score is {self.total_correct}/{self.question_number}\n")
 
-        return self.total_correct
+        input("press any key to continue...")
