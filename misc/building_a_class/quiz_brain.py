@@ -6,6 +6,7 @@ class QuizBrain:
 
     def __init__(self, q_list):
         self.question_number = 0
+        self.total_correct = 0
         self.question_list = q_list
 
     def game_over(self):
@@ -18,4 +19,11 @@ class QuizBrain:
         \nIncrements the question number"""
         current_question = self.question_list[self.question_number]
         self.question_number += 1
-        input(f"Q.{self.question_number}) {current_question.question} (True/False): ")
+        choice = input(
+            f"Q.{self.question_number}) {current_question.question} (True/False): "
+        ).lower()
+
+        if choice == current_question.answer.lower():
+            self.total_correct += 1
+
+        return self.total_correct

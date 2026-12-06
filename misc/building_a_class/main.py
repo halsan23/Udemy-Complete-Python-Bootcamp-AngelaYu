@@ -13,7 +13,22 @@ from question_model import Question
 from data import question_data
 from quiz_brain import QuizBrain
 
+# ##########  Imports  ##############
+import subprocess
+import os
+
+
+# #########  Functions  ##############
+# Clear Screen
+def clear_screen():
+    """Clear the terminal screen."""
+    command = "cls" if os.name == "nt" else "clear"
+    subprocess.run(command, shell=True, check=False)
+
+
+# ##########  Variables  ############
 question_bank = []
+total_correct = 0
 
 # loop through all the questions/answers in the list from 'data.py'
 for question in question_data:
@@ -29,9 +44,14 @@ for question in question_data:
     question_bank.append(question_object)
     # and what we end up with is a list full of question/answer objects
 
-
 quiz = QuizBrain(question_bank)
 
-
 while not quiz.game_over():
-    question_number = quiz.next_question()
+    clear_screen()
+    print("12 questions, how many can you get correct?\n")
+    total_correct = quiz.next_question()
+
+print(f"\nYou got {total_correct} out of 12 correct.")
+
+# End the app
+print("\n\n--  End of Line --\n")
