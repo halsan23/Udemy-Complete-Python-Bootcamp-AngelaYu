@@ -32,11 +32,11 @@ def draw_shape(num_sides):
     '''Draw each shape based on the number of sides passed in.'''
     my_turtle.pencolor(random_color())  # get a random color
     angle = 360 / num_sides  # get the angle for this shape
-    for _ in range(num_sides):
-        # displays the calculated angle
-        print(f"Angle for {num_sides} sides is {angle}°")
+    # displays the calculated angle
+    print(f"Angle for {num_sides} sides is {angle}°")
 
-        # draw the current shape
+    # draw the current shape
+    for _ in range(num_sides):
         my_turtle.forward(100)
         my_turtle.right(angle)
 
