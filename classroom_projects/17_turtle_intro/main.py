@@ -6,12 +6,12 @@ Turtle documentation @ https://docs.python.org/3/library/turtle.html
 Turtle colors @ https://cs111.wellesley.edu/reference/colors
 '''
 
-###########  Imports  ###########
+#############  Imports  #############
 from random import randint
 import turtle
 
 
-##########  Functions  ##########
+############  Functions  ############
 def start_position():
     '''Set the Turtle start position to draw the shapes.'''
     my_turtle.penup()
