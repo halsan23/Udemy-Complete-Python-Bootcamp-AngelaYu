@@ -16,15 +16,11 @@ import turtle
 
 
 ############  Functions  ############
-def start_position():
-    '''Set the Turtle start position to draw the shapes.'''
-    my_turtle.penup()
-    my_turtle.left(90)
-    my_turtle.forward(150)
-    my_turtle.left(90)
-    my_turtle.forward(50)
-    my_turtle.right(180)
-    my_turtle.pendown()
+# def start_position():
+#     '''Set the Turtle start position to draw the shapes.'''
+#     t.penup()
+#     t.goto(100, 100)
+#     t.pendown()
 
 
 def random_color():
@@ -34,19 +30,39 @@ def random_color():
 
 # define the turtle cursor
 SCREEN = turtle.Screen()
+SCREEN.setup(width=500, height=500)
 SCREEN.colormode(255)  # set the color mode to RGB
-my_turtle = turtle.Turtle()  # create a Turtle() object
-my_turtle.shape("classic")  # sets the shape of the turtle cursor
-my_turtle.pensize(4)  # sets the thickness of the lines
+t = turtle.Turtle()  # create a Turtle() object
+t.shape("classic")  # sets the shape of the turtle cursor
+t.pensize(4)  # sets the thickness of the lines
+
+t.penup()
+t.goto(-240, 240)
+t.pendown()
 
 # -----------------------------------------------------------------------
 
 
-# start_position()
+def at_edge():
+    x, y = t.xcor(), t.ycor()
+    margin = 0  # allow room for the turtle shape and window border
+
+    return (
+        x <= -250 + margin or x >= 250 - margin
+        or y <= -250 + margin or y >= 250 - margin
+    )
+
+# print(t.position())
+
+
+for _ in range(250):
+    t.forward(10)
+    if at_edge():
+        print("Reached the edge")
+        break
 
 
 # -----------------------------------------------------------------------
-
 # enable screen control
 SCREEN.exitonclick()
 
