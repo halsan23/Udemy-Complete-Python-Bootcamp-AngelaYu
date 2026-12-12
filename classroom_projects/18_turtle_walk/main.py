@@ -37,7 +37,7 @@ SCREEN.title("Random Turtle Draw - Click the screen to stop.")
 
 # define the turtle cursor
 t = turtle.Turtle()  # create a Turtle() object
-t.pensize(8)  # sets the thickness of the lines
+t.pensize(9)  # sets the thickness of the lines
 
 direction = [0, 90, 180, 270]
 end_app = False
@@ -45,17 +45,24 @@ end_app = False
 SCREEN.onclick(stop_loop)
 
 # -----------------------------------------------------------------------
-print(t.position())
+# print(t.position())
 
 while not end_app:
-    print(t.position())
-    if t.xcor() >= 210 or t.xcor() <= -210 or t.ycor() >= 210 or t.ycor() <= -210:
-        t.right(180)
-        print("reached the edge")
 
-    t.color(random_color())
-    t.right(random.choice(direction))
-    t.forward(30)
+    # if t.xcor() >= 210 or t.xcor() <= -210 or t.ycor() >= 210 or t.ycor() <= -210:
+    if (-210 < t.xcor() < 240) and (-240 < t.ycor() < 210):
+
+        t.color(random_color())
+        t.right(random.choice(direction))
+        t.forward(30)
+
+    else:
+
+        print("reached the edge")
+        print(t.position())
+        print()
+        t.right(180)
+        t.forward(30)
 
 
 # -----------------------------------------------------------------------
