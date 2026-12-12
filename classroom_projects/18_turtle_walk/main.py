@@ -11,55 +11,51 @@ Turtle colors @ https://cs111.wellesley.edu/reference/colors
 '''
 
 #############  Imports  #############
-from random import randint
+import random
 import turtle
 
 
 ############  Functions  ############
-# def start_position():
-#     '''Set the Turtle start position to draw the shapes.'''
-#     t.penup()
-#     t.goto(100, 100)
-#     t.pendown()
-
-
 def random_color():
     '''Define a random color to draw each shape.'''
-    return (randint(0, 255), randint(0, 255), randint(0, 255))
+    return (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
 
+
+def stop_loop(x, y):
+    """Click to stop the drawing"""
+    global end_app
+    end_app = True
+    print("Turtle Draw Terminated")
+
+
+# define the screen modes
+SCREEN = turtle.Screen()
+SCREEN.setup(width=540, height=540)
+SCREEN.screensize(500, 500)
+SCREEN.colormode(255)  # set the color mode to RGB
+SCREEN.title("Random Turtle Draw - Click the screen to stop.")
 
 # define the turtle cursor
-SCREEN = turtle.Screen()
-SCREEN.setup(width=500, height=500)
-SCREEN.colormode(255)  # set the color mode to RGB
 t = turtle.Turtle()  # create a Turtle() object
-t.shape("classic")  # sets the shape of the turtle cursor
-t.pensize(4)  # sets the thickness of the lines
+t.pensize(8)  # sets the thickness of the lines
 
-t.penup()
-t.goto(-240, 240)
-t.pendown()
+direction = [0, 90, 180, 270]
+end_app = False
+
+SCREEN.onclick(stop_loop)
 
 # -----------------------------------------------------------------------
+print(t.position())
 
+while not end_app:
+    print(t.position())
+    if t.xcor() >= 210 or t.xcor() <= -210 or t.ycor() >= 210 or t.ycor() <= -210:
+        t.right(180)
+        print("reached the edge")
 
-def at_edge():
-    x, y = t.xcor(), t.ycor()
-    margin = 0  # allow room for the turtle shape and window border
-
-    return (
-        x <= -250 + margin or x >= 250 - margin
-        or y <= -250 + margin or y >= 250 - margin
-    )
-
-# print(t.position())
-
-
-for _ in range(250):
-    t.forward(10)
-    if at_edge():
-        print("Reached the edge")
-        break
+    t.color(random_color())
+    t.right(random.choice(direction))
+    t.forward(30)
 
 
 # -----------------------------------------------------------------------
