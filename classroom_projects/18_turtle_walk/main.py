@@ -17,7 +17,7 @@ import turtle
 
 ############  Functions  ############
 def random_color():
-    '''Define a random color to draw each shape.'''
+    '''Return a random RGB color for the turtle's line color.'''
     return (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
 
 
@@ -39,7 +39,7 @@ SCREEN.title("Random Turtle Draw - Click the screen to stop.")
 t = turtle.Turtle()  # create a Turtle() object
 t.pensize(9)  # sets the thickness of the lines
 
-direction = [0, 90, 180, 270]
+directions = [0, 90, 180, 270]
 end_app = False
 
 # Get the screensize (returns (width, height))
@@ -66,7 +66,7 @@ while not end_app:
     if (-half_width < t.xcor() < half_width) and (-half_height < t.ycor() < half_height):
         # draw the next line
         t.color(random_color())
-        t.setheading(random.choice(direction))
+        t.setheading(random.choice(directions))
         t.forward(35)
 
     else:
