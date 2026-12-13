@@ -30,8 +30,8 @@ def stop_loop(x, y):
 
 # define the screen modes
 SCREEN = turtle.Screen()
-SCREEN.setup(width=800, height=800)
-SCREEN.screensize(700, 700)
+SCREEN.setup(width=650, height=650)  # set the window size
+SCREEN.screensize(630, 630)  # set the drawable area
 SCREEN.colormode(255)  # set the color mode to RGB
 SCREEN.title("Random Turtle Draw - Click the screen to stop.")
 
@@ -44,6 +44,9 @@ end_app = False
 
 # Get the screensize (returns (width, height))
 screen_width, screen_height = SCREEN.screensize()
+print(f"Screen Width = {screen_width}")
+print(f"Screen Height = {screen_height}")
+
 half_width = (screen_width // 2) - 50
 half_height = (screen_height // 2) - 50
 
@@ -53,7 +56,9 @@ SCREEN.onclick(stop_loop)
 
 # Debug Code
 # print(t.position())
-edge_count = 1
+# print(f"Half Width = {half_width}")
+# print(f"Half Height = {half_height}")
+# edge_count = 1
 
 # Run the app
 while not end_app:
@@ -68,10 +73,9 @@ while not end_app:
         t.right(180)
         t.forward(35)
         # Debug Code
-        print(f"reached the edge: {edge_count}")
-        edge_count += 1
-        # print(t.position())
-        print()
+        # print(f"reached the edge: {edge_count}")
+        # edge_count += 1
+        # print(f"{t.position()}\n")
 
 
 # -----------------------------------------------------------------------
