@@ -30,8 +30,8 @@ def stop_loop(x, y):
 
 # define the screen modes
 SCREEN = turtle.Screen()
-SCREEN.setup(width=540, height=540)
-SCREEN.screensize(500, 500)
+SCREEN.setup(width=800, height=800)
+SCREEN.screensize(700, 700)
 SCREEN.colormode(255)  # set the color mode to RGB
 SCREEN.title("Random Turtle Draw - Click the screen to stop.")
 
@@ -42,29 +42,36 @@ t.pensize(9)  # sets the thickness of the lines
 direction = [0, 90, 180, 270]
 end_app = False
 
+# Get the screensize (returns (width, height))
+screen_width, screen_height = SCREEN.screensize()
+half_width = (screen_width // 2) - 50
+half_height = (screen_height // 2) - 50
+
 SCREEN.onclick(stop_loop)
 
-# -----------------------------------------------------------------------
+# -----------------------------------------------------------------------500/35
+
 # Debug Code
 # print(t.position())
+edge_count = 1
 
 # Run the app
 while not end_app:
     # check if turtle is within the drawing window
-    if (-210 < t.xcor() < 240) and (-240 < t.ycor() < 210):
+    if (-half_width < t.xcor() < half_width) and (-half_height < t.ycor() < half_height):
         # draw the next line
         t.color(random_color())
-        t.right(random.choice(direction))
-        t.forward(30)
+        t.setheading(random.choice(direction))
+        t.forward(35)
 
     else:
-        # if turtle is at the drawing edge, turnaround and move forward(30)
         t.right(180)
-        t.forward(30)\
-            # Debug Code
-        # print("reached the edge")
+        t.forward(35)
+        # Debug Code
+        print(f"reached the edge: {edge_count}")
+        edge_count += 1
         # print(t.position())
-        # print()
+        print()
 
 
 # -----------------------------------------------------------------------
