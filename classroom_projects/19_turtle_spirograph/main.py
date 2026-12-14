@@ -23,7 +23,7 @@ def random_color():
 
 
 def draw_spirograph(gap):
-    '''Draws the spirograph based in the size of the gap'''
+    '''Draws the spirograph based on the size of the gap'''
     for x in range(0, 360, gap):
         t.color(random_color())
         t.circle(100)
