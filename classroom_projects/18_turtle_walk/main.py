@@ -1,6 +1,6 @@
 '''
 Turtle Random Walk
-badDoggy | 12/13/2026
+badDoggy | 12/14/2026
 ---------------------------------------------------------------------
 Have the turtle pick a random color,
 pick a random direction (U/D/L/R),
@@ -25,7 +25,7 @@ def stop_loop(x, y):
     """Click to stop the drawing"""
     global end_app
     end_app = True
-    print("Turtle Draw Terminated")
+    print("Turtle Turtle Stop")
 
 
 # define the screen modes
@@ -44,8 +44,9 @@ end_app = False
 
 # Get the screensize (returns (width, height))
 screen_width, screen_height = SCREEN.screensize()
-print(f"Screen Width = {screen_width}")
-print(f"Screen Height = {screen_height}")
+# Debug Code
+# print(f"Screen Width = {screen_width}")
+# print(f"Screen Height = {screen_height}")
 
 half_width = (screen_width // 2) - 50
 half_height = (screen_height // 2) - 50
@@ -59,6 +60,8 @@ SCREEN.onclick(stop_loop)
 # print(f"Half Width = {half_width}")
 # print(f"Half Height = {half_height}")
 # edge_count = 1
+
+print("Turtle Turtle Draw\n")
 
 # Run the app
 while not end_app:
