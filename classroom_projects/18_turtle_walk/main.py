@@ -4,7 +4,7 @@ badDoggy | 12/14/2026
 ---------------------------------------------------------------------
 Have the turtle pick a random color,
 pick a random direction (U/D/L/R),
-and move forward(100)
+and move forward(35)
 ---------------------------------------------------------------------
 Turtle documentation @ https://docs.python.org/3/library/turtle.html
 Turtle colors @ https://cs111.wellesley.edu/reference/colors
