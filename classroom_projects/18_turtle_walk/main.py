@@ -29,7 +29,7 @@ def stop_loop(x, y):
     """Click to stop the drawing"""
     global turtle_count
     turtle_count = 250
-    print("Turtle Draw Terminated")
+    print("Turtle Draw Terminated\n")
 
 
 # define the screen modes
