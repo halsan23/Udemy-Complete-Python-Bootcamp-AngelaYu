@@ -1,9 +1,26 @@
 '''
 Initial Turtle Intro
 badDoggy | 12/09/2026
------------------------
+----------------------------------------------------------------------
 Turtle documentation @ https://docs.python.org/3/library/turtle.html
 Turtle colors @ https://cs111.wellesley.edu/reference/colors
+----------------------------------------------------------------------
+default turtle screensize is
+    - 50% monitor width
+    - 75% monitor height
+----------------------------------------------------------------------
+After import turtle
+
+    - SCREEN = turtle.Screen()  -  sets a variable for the screen
+    - SCREEN.setup(width=800, height=600)  -  set YOUR screen size
+    - SCREEN.setup(width=0.5, height=0.5)  -  set YOUR screen size to 1/2 monitor size
+    - display the current window size:
+        - print(
+        f"Window size:, {SCREEN.window_width()}, x {SCREEN.window_height()}\n")
+
+    - SCREEN.bgcolor("#fff6d4")  -  set a SCREEN background color
+
+
 '''
 
 #############  Imports  #############

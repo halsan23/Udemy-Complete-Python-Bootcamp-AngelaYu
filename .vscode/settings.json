@@ -11,6 +11,7 @@
     "python.testing.unittestEnabled": true,
     "python.terminal.activateEnvironment": true,
     "cSpell.words": [
-        "exitonclick"
+        "exitonclick",
+        "Hirst"
     ]
 }
