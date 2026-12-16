@@ -102,7 +102,7 @@ IMAGE_PATH = (
 )
 
 # window background color
-BG_COLOR = "#fff8dd"
+BG_COLOR = "#FFEDD0"
 
 # spacing between circles and rows
 CIRCLE_SPACING = 50
