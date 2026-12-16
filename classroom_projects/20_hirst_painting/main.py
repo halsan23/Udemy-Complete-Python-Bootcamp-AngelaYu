@@ -19,12 +19,20 @@ Turtle colors @ https://cs111.wellesley.edu/reference/colors
 '''
 
 #####################  Imports  #####################
+import subprocess
+import os
 import random
 import turtle
 import colorgram
 
 
 ####################  Functions  ####################
+def clear_screen():
+    """Clears the Screen"""
+    command = "cls" if os.name == "nt" else "clear"
+    subprocess.run(command, shell=True, check=False)
+
+
 def get_colors(image, number):
     '''Extracts the specified number of colors (specified at function call)
     from the image in the root working directory.
@@ -80,7 +88,7 @@ def next_row():
 
     t.right(180)
 
-    t.forward(CIRCLE_SPACING * NUM_COLS)
+    t.forward(CIRCLE_SPACING * num_cols)
 
     t.left(90)
     t.forward(CIRCLE_SPACING)
@@ -99,22 +107,39 @@ BG_COLOR = "#fff8dd"
 # spacing between circles and rows
 CIRCLE_SPACING = 50
 
-# Constants for grid configuration
-# ** THESE 2 VARIABLES MUST BE THE SAME
-NUM_ROWS = 12
-NUM_COLS = 12
+# input for number of rows and columns for the grid
+while True:
+    try:
+        # clear the terminal screen
+        clear_screen()
+        print("Python Turtle Hirst Painting\n")
+
+        rows_cols = int(input("How many rows/columns? (6 - 16) "))
+        if 6 <= rows_cols <= 16:
+            # Constants for grid configuration
+            # ** THESE 2 VARIABLES MUST BE THE SAME
+            num_rows = rows_cols
+            num_cols = rows_cols
+            print(f"\nTurtle drawing {rows_cols}x{rows_cols} grid:")
+            break
+        else:
+            print("Invalid Input! - Outside acceptable range (6 - 16)")
+            input("press any key to continue...\n")
+    except ValueError:
+        print("\nInvalid input! - Numbers only!")
+        input("press any key to continue...\n")
 
 # set window height/width
-WINDOW_WIDTH = (NUM_ROWS * CIRCLE_SPACING) + (CIRCLE_SPACING * 2)
-WINDOW_HEIGHT = (NUM_COLS * CIRCLE_SPACING) + (CIRCLE_SPACING * 2)
+WINDOW_WIDTH = (num_rows * CIRCLE_SPACING) + (CIRCLE_SPACING * 2)
+WINDOW_HEIGHT = (num_cols * CIRCLE_SPACING) + (CIRCLE_SPACING * 2)
 
 # set the min/max size of the circles
 MAX_CIRCLE_DIAMETER = 28
 MIN_CIRCLE_DIAMETER = 12
 
 # determine the top, left starting position in the window
-START_X = - ((CIRCLE_SPACING * NUM_COLS) / 2 + CIRCLE_SPACING / 2) + 75
-START_Y = ((CIRCLE_SPACING * NUM_ROWS) / 2 - CIRCLE_SPACING / 2) - 30
+START_X = - ((CIRCLE_SPACING * num_cols) / 2 + CIRCLE_SPACING / 2) + 75
+START_Y = ((CIRCLE_SPACING * num_rows) / 2 - CIRCLE_SPACING / 2) - 30
 
 # number of colors requested from image
 REQUESTED_NUMBER_OF_COLORS = 100
@@ -136,7 +161,7 @@ t.hideturtle()
 
 
 ###################  Run the app  ###################
-print("\nTurtle Turtle Draw ...\n")
+print("\n\nTurtle Turtle Draw ...\n")
 
 # set the start position for drawing based on grid size and spacing
 t.penup()
@@ -147,8 +172,8 @@ t.goto(START_X, START_Y)
 rgb_colors_list = get_colors(IMAGE_PATH, REQUESTED_NUMBER_OF_COLORS)
 
 # draw the painting
-for row in range(0, NUM_ROWS):
-    for col in range(0, NUM_COLS):
+for row in range(0, num_rows):
+    for col in range(0, num_cols):
 
         # get the circle color, size, and vertical start position
         color, circle_diameter, circle_vertical_start = create_circle(
