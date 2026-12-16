@@ -1,6 +1,6 @@
 '''
 The Hirst Painting Project
-badDoggy | 12/15/2026
+badDoggy | 12/16/2026
 ----------------------------------------------------------------------------------
 A Hirst painting is a work by British artist Damien Hirst. His paintings include
 several recognizable series, especially colorful Spot Paintings made from rows of
@@ -18,23 +18,27 @@ Turtle documentation @ https://docs.python.org/3/library/turtle.html
 Turtle colors @ https://cs111.wellesley.edu/reference/colors
 '''
 
-################  Imports  ################
+#####################  Imports  #####################
 import random
 import turtle
 import colorgram
 
 
-###############  Functions  ###############
+####################  Functions  ####################
 def get_colors(image, number):
     '''Extracts the specified number of colors (specified at function call)
     from the image in the root working directory.
     \nReturns a list of RGB colors'''
+
     rgb_color_list = []
     colors = colorgram.extract(image, number)
 
+    print(
+        f"Colorgram found {len(colors)} colors out of {number} colors requested.")
+
     for rgb in colors:
-        this_color = rgb.rgb
-        rgb_color_list.append(this_color)
+        color_tuple = rgb.rgb
+        rgb_color_list.append(color_tuple)
 
     return rgb_color_list
 
@@ -43,9 +47,10 @@ def create_circle(colors_list):
     '''Picks a random color from the list that was generated from the get_colors function.
     \nDetermines the random size of this circle, and it's starting vertical position.
     \nReturns the circle color, circle size, and circle start position.'''
+
     this_color = random.choice(colors_list)
 
-    # get circle diameter and center point which determines how
+    # get circle diameter and vertical start point which determines how
     # much to move the cursor to keep the row centered vertically.
     circle_size = random.randint(MIN_CIRCLE_DIAMETER, MAX_CIRCLE_DIAMETER)
     vert_start = (MAX_CIRCLE_DIAMETER - circle_size) // 2
@@ -56,17 +61,15 @@ def create_circle(colors_list):
 def move_up(up):
     '''Moves the cursor up to the vertical start position for the circle.
     \nThis is done to keep all the circles centered vertically, on the horizontal row.'''
-    t.penup()
+
     t.left(90)
     t.forward(up)
     t.right(90)
-    t.pendown()
 
 
 def reset_draw_position(reset):
     '''Moves the cursor to the bottom of the current horizontal row to "reset" for the next circle.'''
-    # move the cursor back to the start position
-    t.penup()
+
     t.right(90)
     t.forward(reset)
     t.left(90)
@@ -74,83 +77,92 @@ def reset_draw_position(reset):
 
 def next_row():
     '''Moves the cursor to the start of the next row.'''
-    t.penup()
+
     t.right(180)
 
-    # t.forward(742)
     t.forward(CIRCLE_SPACING * NUM_COLS)
 
     t.left(90)
     t.forward(CIRCLE_SPACING)
     t.left(90)
-    t.pendown()
 
 
-###############  Variables  ###############
+####################  Variables  ####################
 IMAGE_PATH = (
     "C:\\GIT-repos\\Udemy-Complete-Python-Bootcamp-AngelaYu"
     "\\classroom_projects\\20_hirst_painting\\image.jpg"
 )
 
+# window background color
+BG_COLOR = "#fff8dd"
+
 # spacing between circles and rows
-CIRCLE_SPACING = 53
+CIRCLE_SPACING = 50
 
 # Constants for grid configuration
-NUM_ROWS = 14  # Number of rows in the grid
-NUM_COLS = 14  # Number of columns in the grid
+# ** THESE 2 VARIABLES MUST BE THE SAME
+NUM_ROWS = 12
+NUM_COLS = 12
+
+# set window height/width
+WINDOW_WIDTH = (NUM_ROWS * CIRCLE_SPACING) + (CIRCLE_SPACING * 2)
+WINDOW_HEIGHT = (NUM_COLS * CIRCLE_SPACING) + (CIRCLE_SPACING * 2)
 
 # set the min/max size of the circles
-MAX_CIRCLE_DIAMETER = 24
-MIN_CIRCLE_DIAMETER = 5
+MAX_CIRCLE_DIAMETER = 28
+MIN_CIRCLE_DIAMETER = 12
 
 # determine the top, left starting position in the window
 START_X = - ((CIRCLE_SPACING * NUM_COLS) / 2 + CIRCLE_SPACING / 2) + 75
-START_Y = ((CIRCLE_SPACING * NUM_ROWS) / 2 - CIRCLE_SPACING / 2) - 35
+START_Y = ((CIRCLE_SPACING * NUM_ROWS) / 2 - CIRCLE_SPACING / 2) - 30
+
+# number of colors requested from image
+REQUESTED_NUMBER_OF_COLORS = 100
 
 
-###########  Define the Screen  ###########
+################  Define the Screen  ################
 SCREEN = turtle.Screen()
-SCREEN.setup(width=800, height=775)
-SCREEN.screensize(750, 725)
+SCREEN.setup(width=WINDOW_WIDTH, height=WINDOW_HEIGHT)
+SCREEN.screensize(WINDOW_WIDTH - 50, WINDOW_HEIGHT - 50)
 SCREEN.colormode(255)  # set the color mode to RGB
-SCREEN.bgcolor("#fff8e0")
+SCREEN.bgcolor(BG_COLOR)
 SCREEN.title("Python Turtle - Hirst Painting")
 
 
-###########  Define the Turtle  ###########
+################  Define the Turtle  ################
 t = turtle.Turtle()
 t.speed("fastest")
 t.hideturtle()
 
-# ------------------------------------------------------------------------
 
-# Run the app
-print("\nTurtle Turtle Draw\n")
+###################  Run the app  ###################
+print("\nTurtle Turtle Draw ...\n")
 
 # set the start position for drawing based on grid size and spacing
 t.penup()
 t.goto(START_X, START_Y)
-t.pendown()
+# t.pendown()
 
 # get the colors list
-rgb_colors_list = get_colors(IMAGE_PATH, 50)
+rgb_colors_list = get_colors(IMAGE_PATH, REQUESTED_NUMBER_OF_COLORS)
 
+# draw the painting
 for row in range(0, NUM_ROWS):
     for col in range(0, NUM_COLS):
+
         # get the circle color, size, and vertical start position
         color, circle_diameter, circle_vertical_start = create_circle(
             rgb_colors_list)
 
         # set the circle color
-        t.pencolor(color)      # outline color
+        t.pencolor(BG_COLOR)      # outline color
         t.fillcolor(color)     # fill color
 
-        # move up to center the circle in the row
+        # move cursor up, to center the circle in the row
         move_up(circle_vertical_start)
 
         # draw the circle
         t.begin_fill()
-        # t.circle(circle_diameter)
         t.circle(circle_diameter / 2)
         t.end_fill()
 
@@ -159,13 +171,11 @@ for row in range(0, NUM_ROWS):
 
         # move forward into position to draw the next circle
         t.forward(CIRCLE_SPACING)
-        t.pendown()
 
     # reset the cursor to the next row
     next_row()
 
-print()
-print("Turtle Turtle Done\n")
+print("\n... Turtle Turtle Done\n")
 
 
 # -----------------------------------------------------------------------
@@ -173,5 +183,5 @@ print("Turtle Turtle Done\n")
 SCREEN.exitonclick()
 
 
-# End the app
+###################  End the app  ###################
 print("\n\n--  End of Line --\n")
