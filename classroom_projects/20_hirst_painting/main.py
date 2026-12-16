@@ -18,39 +18,39 @@ Turtle documentation @ https://docs.python.org/3/library/turtle.html
 Turtle colors @ https://cs111.wellesley.edu/reference/colors
 '''
 
-#############  Imports  #############
+################  Imports  ################
 import random
 import turtle
 import colorgram
 
 
-############  Functions  ############
-def get_colors(number):
+###############  Functions  ###############
+def get_colors(image, number):
     '''Extracts the specified number of colors (specified at function call)
     from the image in the root working directory.
     \nReturns a list of RGB colors'''
-    colors = colorgram.extract(
-        "C:\\GIT-repos\\Udemy-Complete-Python-Bootcamp-AngelaYu\\classroom_projects\\20_hirst_painting\\image.jpg", number)
+    rgb_color_list = []
+    colors = colorgram.extract(image, number)
 
-    rgb_colors_list = []
+    for rgb in colors:
+        this_color = rgb.rgb
+        rgb_color_list.append(this_color)
 
-    for this_color in colors:
-        rgb_colors_list.append(tuple(this_color.rgb))
-    return rgb_colors_list
+    return rgb_color_list
 
 
-def create_circle():
+def create_circle(colors_list):
     '''Picks a random color from the list that was generated from the get_colors function.
     \nDetermines the random size of this circle, and it's starting vertical position.
     \nReturns the circle color, circle size, and circle start position.'''
-    this_color = random.choice(rgb_colors)
+    this_color = random.choice(colors_list)
 
     # get circle diameter and center point which determines how
     # much to move the cursor to keep the row centered vertically.
-    diameter = random.randint(5, 15)
-    vert_start = 15 - diameter
+    circle_size = random.randint(MIN_CIRCLE_DIAMETER, MAX_CIRCLE_DIAMETER)
+    vert_start = (MAX_CIRCLE_DIAMETER - circle_size) // 2
 
-    return this_color, diameter, vert_start
+    return this_color, circle_size, vert_start
 
 
 def move_up(up):
@@ -76,14 +76,39 @@ def next_row():
     '''Moves the cursor to the start of the next row.'''
     t.penup()
     t.right(180)
-    t.forward(742)
+
+    # t.forward(742)
+    t.forward(CIRCLE_SPACING * NUM_COLS)
+
     t.left(90)
-    t.forward(53)
+    t.forward(CIRCLE_SPACING)
     t.left(90)
     t.pendown()
 
 
-# define the screen modes
+###############  Variables  ###############
+IMAGE_PATH = (
+    "C:\\GIT-repos\\Udemy-Complete-Python-Bootcamp-AngelaYu"
+    "\\classroom_projects\\20_hirst_painting\\image.jpg"
+)
+
+# spacing between circles and rows
+CIRCLE_SPACING = 53
+
+# Constants for grid configuration
+NUM_ROWS = 14  # Number of rows in the grid
+NUM_COLS = 14  # Number of columns in the grid
+
+# set the min/max size of the circles
+MAX_CIRCLE_DIAMETER = 24
+MIN_CIRCLE_DIAMETER = 5
+
+# determine the top, left starting position in the window
+START_X = - ((CIRCLE_SPACING * NUM_COLS) / 2 + CIRCLE_SPACING / 2) + 75
+START_Y = ((CIRCLE_SPACING * NUM_ROWS) / 2 - CIRCLE_SPACING / 2) - 35
+
+
+###########  Define the Screen  ###########
 SCREEN = turtle.Screen()
 SCREEN.setup(width=800, height=775)
 SCREEN.screensize(750, 725)
@@ -92,45 +117,48 @@ SCREEN.bgcolor("#fff8e0")
 SCREEN.title("Python Turtle - Hirst Painting")
 
 
-# define the Turtle cursor
+###########  Define the Turtle  ###########
 t = turtle.Turtle()
-t.speed("fastest")  # set the turtle movement speed
-
-
-# set the start position for drawing
+t.speed("fastest")
 t.hideturtle()
-t.penup()
-t.goto(-(SCREEN.window_width()/2) + 75, (SCREEN.window_height()/2) - 75)
-t.pendown()
 
 # ------------------------------------------------------------------------
 
 # Run the app
 print("\nTurtle Turtle Draw\n")
-rgb_colors = get_colors(30)
 
-for rows in range(0, 14):
-    for num in range(0, 14):
+# set the start position for drawing based on grid size and spacing
+t.penup()
+t.goto(START_X, START_Y)
+t.pendown()
 
-        # get the circle color, diameter, and vertical start position
-        color, circle_diameter, circle_vertical_start = create_circle()
+# get the colors list
+rgb_colors_list = get_colors(IMAGE_PATH, 50)
+
+for row in range(0, NUM_ROWS):
+    for col in range(0, NUM_COLS):
+        # get the circle color, size, and vertical start position
+        color, circle_diameter, circle_vertical_start = create_circle(
+            rgb_colors_list)
 
         # set the circle color
-        t.color(color, color)  # outline, fill
+        t.pencolor(color)      # outline color
+        t.fillcolor(color)     # fill color
 
         # move up to center the circle in the row
         move_up(circle_vertical_start)
 
         # draw the circle
         t.begin_fill()
-        t.circle(circle_diameter)
+        # t.circle(circle_diameter)
+        t.circle(circle_diameter / 2)
         t.end_fill()
 
         # move the cursor back to the start position
         reset_draw_position(circle_vertical_start)
 
         # move forward into position to draw the next circle
-        t.forward(53)
+        t.forward(CIRCLE_SPACING)
         t.pendown()
 
     # reset the cursor to the next row
