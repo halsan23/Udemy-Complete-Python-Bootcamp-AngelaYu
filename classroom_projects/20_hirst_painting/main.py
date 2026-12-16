@@ -6,9 +6,10 @@ A Hirst painting is a work by British artist Damien Hirst. His paintings include
 several recognizable series, especially colorful Spot Paintings made from rows of
 dots on a pale background.
 ----------------------------------------------------------------------------------
+While we could generate random colors for our painting,
 this project requires us to use a package called
 colorgram @ https://pypi.org/project/colorgram.py/
-that will allow us to extract colors from an image which we will then use
+that will allow us to extract colors from an image, which we will then use
 to create our painting.
 ----------------------------------------------------------------------------------
 to install colorgram : pip install colorgram.py
