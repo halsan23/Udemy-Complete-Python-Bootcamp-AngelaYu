@@ -102,7 +102,7 @@ IMAGE_PATH = (
 )
 
 # window background color
-BG_COLOR = "#FFEDD0"
+BG_COLOR = "#FFEFD6"
 
 # spacing between circles and rows
 CIRCLE_SPACING = 50
@@ -180,7 +180,7 @@ for row in range(0, num_rows):
             rgb_colors_list)
 
         # set the circle color
-        t.pencolor(BG_COLOR)      # outline color
+        # t.pencolor(BG_COLOR)      # outline color
         t.fillcolor(color)     # fill color
 
         # move cursor up, to center the circle in the row
