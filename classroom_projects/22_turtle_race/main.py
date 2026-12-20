@@ -23,16 +23,18 @@ def window_reset(obj):
             font=("Arial", 16, "bold"))
 
 def move_amt():
-    tmp = randint(1, 8)
+    tmp = randint(0, 9)
     return tmp
 
 
 ####################  Variables  ####################
-choices = ["purple", "blue", "green", "yellow", "orange", "red"]
+colors = ["Purple", "Blue", "Green", "Yellow", "Orange", "Red"]
+y_pos = [150, 100, 50, 0, -50, -100]
+all_turtles = []
 pick = ""
 race_over = False
 winner = ""
-endline = 287
+endline = 285
 
 
 ################  Define the screen  ################
@@ -58,53 +60,19 @@ t.pendown()
 t.forward(300)
 t.penup()
 
-t_purple = Turtle(shape="turtle")
-t_purple.hideturtle()
-t_purple.color("purple")
-t_purple.penup()
-t_purple.goto(-300, 150)
-t_purple.showturtle()
-
-t_blue = Turtle(shape="turtle")
-t_blue.hideturtle()
-t_blue.color("blue")
-t_blue.penup()
-t_blue.goto(-300, 100)
-t_blue.showturtle()
-
-t_green = Turtle(shape="turtle")
-t_green.hideturtle()
-t_green.color("green")
-t_green.penup()
-t_green.goto(-300, 50)
-t_green.showturtle()
-
-t_yellow = Turtle(shape="turtle")
-t_yellow.hideturtle()
-t_yellow.color("yellow")
-t_yellow.penup()
-t_yellow.goto(-300, 0)
-t_yellow.showturtle()
-
-t_orange = Turtle(shape="turtle")
-t_orange.hideturtle()
-t_orange.color("orange")
-t_orange.penup()
-t_orange.goto(-300, -50)
-t_orange.showturtle()
-
-t_red = Turtle(shape="turtle")
-t_red.hideturtle()
-t_red.color("red")
-t_red.penup()
-t_red.goto(-300, -100)
-t_red.showturtle()
+for index in range(0, 6):
+    new_turtle = Turtle(shape="turtle")
+    new_turtle.color(colors[index])
+    all_turtles.append(new_turtle)
+    # new_turtle.hideturtle()
+    new_turtle.penup()
+    new_turtle.goto(x=-300, y=y_pos[index])
 
 
 ###################  User Input  ###################
-while pick not in choices:
+while pick not in colors:
     pick = screen.textinput("Choose a Winner", "Which color turtle will win the race?")
-    pick = (pick or "").lower()
+    pick = (pick or "").title()
 
 
 t.goto(0, -235)
@@ -116,38 +84,23 @@ t.hideturtle()
 
 ###################  Run the app  ###################
 while not race_over:
-    t_purple.forward(move_amt())
-    t_blue.forward(move_amt())
-    t_green.forward(move_amt())
-    t_yellow.forward(move_amt())
-    t_orange.forward(move_amt())
-    t_red.forward(move_amt())
-
-    if t_purple.xcor() > endline:
-        race_over = True
-        winner = "Purple"
-    if t_blue.xcor() > endline:
-        race_over = True
-        winner = "Blue"
-    if t_green.xcor() > endline:
-        race_over = True
-        winner = "Green"
-    if t_yellow.xcor() > endline:
-        race_over = True
-        winner = "Yellow"
-    if t_orange.xcor() > endline:
-        race_over = True
-        winner = "Orange"
-    if t_red.xcor() > endline:
-        race_over = True
-        winner = "Red"
+    for turtle in all_turtles:
+        if turtle.xcor() > endline:
+            race_over = True
+            winner = turtle.pencolor()
+        else:
+            turtle.forward(move_amt())
 
 
 t.goto(0, -205)
-t.write(f"{winner} Wins!",
-        align="center",
-        font=("Arial", 14, "normal"))
-
+if winner == pick:
+    t.write(f"Your {winner} turtle wins!",
+            align="center",
+            font=("Arial", 14, "normal"))
+else:
+    t.write(f"{winner} Wins! Your {pick} turtle lost!",
+            align="center",
+            font=("Arial", 14, "normal"))
 
 
 ###################  End the app  ###################
