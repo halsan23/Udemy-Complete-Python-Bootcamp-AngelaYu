@@ -1,47 +1,50 @@
 '''
 Snake Game Project
-badDoggy | 12/22/2026
+badDoggy | 12/23/2026
 ----------------------------------------------------------------------------------
-Turtle documentation @ https://docs.python.org/3/library/turtle.html
+old Turtle documentation @ https://docs.python.org/3.3/library/turtle.html?highlight=turtle#
+new Turtle documentation @ https://docs.python.org/3/library/turtle.html
 Turtle colors @ https://cs111.wellesley.edu/reference/colors
 '''
 
 #####################  Imports  #####################
-from turtle import Turtle, Screen
+from turtle import Screen
+import time
+from snake import Snake
 
 
 ####################  Variables  ####################
-snake_obj = []
-start_positions = [(0, 0), (-20, 0), (-40, 0)]
+DISPLAY_REFRESH = 0.1
+GAME_OVER = False
 
 
-################  Define the screen  ################
-screen = Screen()
-screen.setup(width=810, height=710)
-screen.screensize(800, 700)
-screen.bgcolor("#303030")
-screen.title("Python Snake Game")
+################  Define the SCREEN  ################
+SCREEN = Screen()
+SCREEN.setup(width=810, height=710)
+SCREEN.screensize(800, 700)
+SCREEN.bgcolor("#1B1B1B")
+SCREEN.title("Python Snake Game")
+
+# turn off the SCREEN tracer for smoother animations
+# update the SCREEN below to see the updated SCREEN animations
+SCREEN.tracer(0)
+
+# create the snake object from our Snake class in snake.py
+snake = Snake()
 
 
-# build the initial snake
-for position in start_positions:
-    if position == (0, 0):
-        temp_shape = Turtle(shape="triangle")
-    else:
-        temp_shape = Turtle(shape="square")
+# run the game
+# while not GAME_OVER:
+for _ in range (1,26):
+    SCREEN.update()
+    time.sleep(DISPLAY_REFRESH)
+    snake.move_snake()
 
-    temp_shape.color("#d7d7d7")
-    snake_obj.append(temp_shape)
-    temp_shape.penup()
-    temp_shape.goto(position)
-
-for snake_piece in snake_obj:
-    snake_piece.forward(0)
 
 
 
 
 
 ###################  End the app  ###################
-screen.exitonclick()
+SCREEN.exitonclick()
 print("\n\n--  End of Line --\n")
