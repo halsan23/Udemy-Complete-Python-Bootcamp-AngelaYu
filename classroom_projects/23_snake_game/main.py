@@ -1,6 +1,6 @@
 '''
 Snake Game Project
-badDoggy | 12/23/2026
+badDoggy | 12/24/2026
 ----------------------------------------------------------------------------------
 old Turtle documentation @ https://docs.python.org/3.3/library/turtle.html?highlight=turtle#
 new Turtle documentation @ https://docs.python.org/3/library/turtle.html
@@ -32,15 +32,20 @@ SCREEN.tracer(0)
 # create the snake object from our Snake class in snake.py
 snake = Snake()
 
+# trap for up/down/left/right key presses
+SCREEN.listen()
+SCREEN.onkey(snake.up, "Up")
+SCREEN.onkey(snake.down, "Down")
+SCREEN.onkey(snake.left, "Left")
+SCREEN.onkey(snake.right, "Right")
+
 
 # run the game
 # while not GAME_OVER:
-for _ in range (1,26):
+for _ in range (1, 100):
     SCREEN.update()
     time.sleep(DISPLAY_REFRESH)
     snake.move_snake()
-
-
 
 
 
