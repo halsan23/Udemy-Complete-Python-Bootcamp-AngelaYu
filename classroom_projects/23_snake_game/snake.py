@@ -1,6 +1,6 @@
 '''
 create a snake class for use in main.py
-badDoggy | 12/24/2026
+badDoggy | 12/25/2026
 '''
 
 #####################  Imports  #####################
